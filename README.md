@@ -36,7 +36,7 @@ Touch detection supports coarse-pointer browsers and devices reporting touch poi
 
 ## Build locally
 
-Requires Node.js 24 or newer.
+Requires Node.js 22 or newer.
 
 ```bash
 npm install
@@ -49,7 +49,7 @@ Windows (run on Windows):
 npm run build:windows
 ```
 
-Android (requires Android SDK 37 and JDK 21):
+Android (requires Android SDK 36 and JDK 21):
 
 ```bash
 npx cap add android
