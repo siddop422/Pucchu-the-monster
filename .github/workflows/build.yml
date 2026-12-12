@@ -1,0 +1,87 @@
+name: Build Pucchu the Monster
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Browser / offline HTML package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Prepare web build
+        run: npm run build:web
+      - name: Upload offline browser build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pucchu-the-Monster-HTML
+          path: www/
+          if-no-files-found: error
+          retention-days: 30
+
+  windows:
+    name: Windows portable EXE
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build portable EXE
+        run: npm run build:windows
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pucchu-the-Monster-Windows-x64
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 37
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Prepare web assets
+        run: npm run build:web
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync Android project
+        run: npx cap sync android
+      - name: Build debug APK
+        run: |
+          cd android
+          ./gradlew --no-daemon assembleDebug
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pucchu-the-Monster-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
