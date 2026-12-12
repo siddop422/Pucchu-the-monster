@@ -1,0 +1,44 @@
+{
+  "name": "pucchu-the-monster",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pucchu the Monster — packaged PC, mobile and browser build of the repository game.",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "build:web": "node scripts/prepare-web.mjs",
+    "build:windows": "npm run build:web && electron-builder --win portable --x64",
+    "build:android": "npm run build:web && cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.0.0",
+    "@capacitor/core": "9.0.0",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.0.0",
+    "electron": "45.7.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.siddop422.pucchumonster",
+    "productName": "Pucchu the Monster",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.cjs",
+      "www/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "artifactName": "Pucchu-the-Monster-${version}-Windows.${ext}"
+  }
+}
