@@ -1,0 +1,9 @@
+{
+  "appId": "com.siddop422.pucchumonster",
+  "appName": "Pucchu the Monster",
+  "webDir": "www",
+  "backgroundColor": "#120a14",
+  "android": {
+    "allowMixedContent": false
+  }
+}
